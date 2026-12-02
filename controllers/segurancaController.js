@@ -1,6 +1,7 @@
-const { autenticaUsuarioDB } = require('../usecases/segurancaUseCases');
+const { autenticaUsuarioDB, autenticaUsuarioGoogleDB } = require('../usecases/segurancaUseCases');
 require("dotenv-safe").config();
 const jwt = require('jsonwebtoken');
+const { OAuth2Client } = require('google-auth-library');
 
 // gera o token com os dados do usuário (sem a senha)
 const geraToken = (usuario) => {
@@ -16,6 +17,31 @@ const login = async (request, response) => {
             return response.json({ auth: true, token: token })
         })
         .catch(err => response.status(401).json({ auth: false, message: err }));
+}
+
+// Login com Google: o frontend manda o token (credential) que o Google gerou.
+// A API confere com o Google se ele é válido e depois gera o NOSSO token JWT.
+const loginGoogle = async (request, response) => {
+    try {
+        const clientId = process.env.GOOGLE_CLIENT_ID;
+        if (!clientId) {
+            return response.status(500).json({ auth: false, message: 'Login com Google não configurado na API.' });
+        }
+        const client = new OAuth2Client(clientId);
+        const ticket = await client.verifyIdToken({
+            idToken: request.body.credential,
+            audience: clientId
+        });
+        const dadosGoogle = ticket.getPayload();
+        if (!dadosGoogle.email_verified) {
+            return response.status(401).json({ auth: false, message: 'Email do Google não verificado.' });
+        }
+        const usuario = await autenticaUsuarioGoogleDB(dadosGoogle.email, dadosGoogle.name || dadosGoogle.email);
+        const token = geraToken(usuario);
+        return response.json({ auth: true, token: token });
+    } catch (err) {
+        return response.status(401).json({ auth: false, message: 'Erro ao autenticar com o Google: ' + err });
+    }
 }
 
 // verificação do token
@@ -44,5 +70,5 @@ function verificaAdmin(request, response, next) {
 }
 
 module.exports = {
-    login, verificaJWT, verificaAdmin, geraToken
+    login, loginGoogle, verificaJWT, verificaAdmin, geraToken
 }

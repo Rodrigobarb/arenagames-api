@@ -32,6 +32,7 @@ O mesmo padrão vale para `/equipe` e `/jogador`.
 | Método | Rota | Acesso |
 |---|---|---|
 | POST | `/login` | público: devolve o token JWT |
+| POST | `/login/google` | público: recebe o token do Google, confere com o Google e devolve o token JWT |
 | POST | `/usuario/cadastro` | público: cria conta de usuário comum |
 | GET / PUT | `/usuario` | logado: vê e altera somente os próprios dados |
 | GET / POST / PUT | `/jogo`, `/equipe`, `/jogador` | logado (`verificaJWT`) |
@@ -49,7 +50,7 @@ npm install
 npm run start:dev
 ```
 Crie o arquivo `.env` com `SECRET=uma_chave_qualquer`.
-Em produção (Render) defina as variáveis `DATABASE_URL`, `SECRET` e `NODE_ENV=production`.
+Em produção (Render) defina as variáveis `DATABASE_URL`, `SECRET`, `GOOGLE_CLIENT_ID` e `NODE_ENV=production`.
 
 ## Estrutura (arquitetura em camadas)
 ```

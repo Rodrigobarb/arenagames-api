@@ -39,3 +39,6 @@ create table if not exists usuarios (
    telefone varchar(14) not null,
    nome varchar(50) not null
 );
+
+-- Login com Google: quem entra pelo Google não tem senha no sistema
+alter table usuarios alter column senha drop not null;
