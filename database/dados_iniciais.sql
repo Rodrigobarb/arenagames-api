@@ -19,3 +19,7 @@ insert into jogadores (nickname, nome, funcao, equipe) values
  ('Tchê', 'Mateus Rocha', 'AWP', 2),
  ('Titan01', 'Ana Costa', 'Duelista', 3),
  ('Neblina', 'Julia Martins', 'Atacante', 4);
+
+insert into usuarios (email, senha, tipo, telefone, nome) values
+ ('admin@arenagames.com', '123456', 'A', '(54)99999-0000', 'Administrador'),
+ ('usuario@arenagames.com', '123456', 'U', '(54)98888-1111', 'Usuário Comum');

@@ -14,7 +14,7 @@ app.get('/', (request, response) => {
     response.status(200).json({
         api: 'Arena Games API',
         descricao: 'Cadastro de jogos, equipes e jogadores de e-sports',
-        rotas: ['/jogo', '/equipe', '/jogador']
+        rotas: ['/login', '/usuario/cadastro', '/usuario', '/jogo', '/equipe', '/jogador']
     });
 });
 

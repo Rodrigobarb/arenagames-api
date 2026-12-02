@@ -28,3 +28,14 @@ create table if not exists jogadores (
    equipe integer not null,
    foreign key (equipe) references equipes (id)
 );
+
+-- Usuários do sistema (login com JWT)
+-- tipo: 'A' = administrador (pode remover registros), 'U' = usuário comum
+create table if not exists usuarios (
+   email varchar(50) not null primary key,
+   senha varchar(40) not null,
+   tipo char(1) not null,
+   check (tipo = 'A' or tipo = 'U'),
+   telefone varchar(14) not null,
+   nome varchar(50) not null
+);

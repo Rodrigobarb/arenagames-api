@@ -8,13 +8,22 @@
     "start:dev": "nodemon index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": ["express", "postgresql", "api", "esports"],
+  "keywords": [
+    "express",
+    "postgresql",
+    "api",
+    "esports"
+  ],
   "author": "Rodrigo Barbosa",
   "license": "ISC",
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
     "cors": "^2.8.5",
+    "dotenv-safe": "^9.1.0",
     "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.3",
     "pg": "^8.12.0"
   },
   "devDependencies": {
